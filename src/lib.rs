@@ -24,7 +24,7 @@ mod tests {
         let dir = write_to_temp_dir(files, 0)?;
 
         let mut config = utils::ParseConfig {
-            search_dirs: vec![dir.to_str().unwrap().to_string()],
+            search_dirs: vec![dir.clone()],
             search_strs: vec!["{search}".to_string()],
             search_contents: utils::SearchContents::FileName(false),
             parallel_preference: None,
@@ -65,7 +65,7 @@ mod tests {
         let dir = write_to_temp_dir(files, 1)?;
 
         let config = utils::ParseConfig {
-            search_dirs: vec![dir.to_str().unwrap().to_string()],
+            search_dirs: vec![dir.clone()],
             search_strs: vec!["{search}".to_string()],
             search_contents: utils::SearchContents::FileName(false),
             parallel_preference: None,
@@ -111,10 +111,7 @@ mod tests {
         let dir2 = write_to_temp_dir(files2, 3)?;
 
         let mut config = utils::ParseConfig {
-            search_dirs: vec![
-                dir.to_str().unwrap().to_string(),
-                dir2.to_str().unwrap().to_string(),
-            ],
+            search_dirs: vec![dir.clone(), dir2.clone()],
             search_strs: vec!["{search}".to_string()],
             search_contents: utils::SearchContents::FileContents(None, false),
             parallel_preference: None,
