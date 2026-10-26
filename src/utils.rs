@@ -1,4 +1,4 @@
-use std::{fs, num};
+use std::{fs, num, path};
 
 use crate::lib_error::CreateConfigError;
 
@@ -13,7 +13,7 @@ macro_rules! error_log {
 
 #[derive(Debug)]
 pub struct ParseConfig {
-    pub search_dirs: Vec<String>,
+    pub search_dirs: Vec<path::PathBuf>,
     pub search_strs: Vec<String>,
     pub search_contents: SearchContents,
     pub parallel_preference: Option<num::NonZeroUsize>,
@@ -32,7 +32,7 @@ impl Default for ParseConfig {
 
 impl ParseConfig {
     pub fn try_new(
-        search_dirs: Vec<String>,
+        search_dirs: Vec<path::PathBuf>,
         search_strs: Vec<String>,
         search_contents: SearchContents,
         parallel_preference: Option<num::NonZeroUsize>,
